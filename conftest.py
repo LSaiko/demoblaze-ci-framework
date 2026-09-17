@@ -1,4 +1,5 @@
 import os
+import threading
 
 import pytest
 from selenium import webdriver
@@ -8,6 +9,9 @@ from utils.logger import get_logger
 from utils.screenshot import pytest_runtest_makereport  # noqa: F401  (registers the failure-screenshot hook)
 
 BASE_URL = "https://www.demoblaze.com"
+# Allure's thread label is "<pid>-<thread name>", read once at plugin init; naming the thread
+# after the xdist worker (gw0..gwN) makes the report's Timeline lanes readable.
+threading.current_thread().name = os.environ.get("PYTEST_XDIST_WORKER", "main")
 log = get_logger("conftest")
 
 
