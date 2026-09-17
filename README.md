@@ -1,5 +1,7 @@
 # demoblaze-ci-framework
 
+[![E2E Tests](https://github.com/LSaiko/demoblaze-ci-framework/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/LSaiko/demoblaze-ci-framework/actions/workflows/test.yml)
+
 ## Overview
 
 End-to-end tests for [demoblaze.com](https://www.demoblaze.com) written in Python with Selenium 4, pytest and the Page Object Model. Tests run in parallel via pytest-xdist, inside a Docker image with a pinned Chrome, and produce an Allure report on every push to `main`.
