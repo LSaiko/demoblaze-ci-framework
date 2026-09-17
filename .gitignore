@@ -1,0 +1,5 @@
+allure-results/
+allure-report/
+screenshots/
+__pycache__/
+.pytest_cache/

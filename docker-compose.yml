@@ -1,0 +1,10 @@
+services:
+  tests:
+    build: .
+    shm_size: 2gb
+    environment:
+      HEADLESS: "1"
+    volumes:
+      - ./allure-results:/app/allure-results
+      - ./screenshots:/app/screenshots
+    command: pytest -n auto
