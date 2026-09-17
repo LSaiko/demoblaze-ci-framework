@@ -8,6 +8,12 @@ from pages.base_page import BasePage
 class HomePage(BasePage):
     PRODUCT_LINKS = (By.CSS_SELECTOR, "#tbodyid .card-title a")
     CART_LINK = (By.ID, "cartur")
+    CONTACT_LINK = (By.XPATH, "//a[@data-target='#exampleModal']")
+    CONTACT_MODAL = (By.ID, "exampleModal")
+    CONTACT_EMAIL = (By.ID, "recipient-email")
+    CONTACT_NAME = (By.ID, "recipient-name")
+    CONTACT_MESSAGE = (By.ID, "message-text")
+    CONTACT_SEND = (By.XPATH, "//div[@id='exampleModal']//button[normalize-space()='Send message']")
 
     @staticmethod
     def _category(name):
@@ -44,3 +50,20 @@ class HomePage(BasePage):
     def go_to_cart(self):
         self.click(self.CART_LINK)
         self.wait.until(EC.url_contains("cart.html"))
+
+    @allure.step("Open contact modal")
+    def open_contact(self):
+        self.click(self.CONTACT_LINK)
+        self.find(self.CONTACT_MODAL)
+        return self
+
+    @allure.step("Send contact message from {email}")
+    def send_message(self, email, name, message):
+        self.type(self.CONTACT_EMAIL, email)
+        self.type(self.CONTACT_NAME, name)
+        self.type(self.CONTACT_MESSAGE, message)
+        self.click(self.CONTACT_SEND)
+        return self.alert_text()
+
+    def contact_modal_closed(self):
+        return self.wait.until(EC.invisibility_of_element_located(self.CONTACT_MODAL))

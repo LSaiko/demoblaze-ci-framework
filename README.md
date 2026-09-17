@@ -16,6 +16,7 @@ demoblaze-ci-framework/
 ├── tests/
 │   ├── test_product_browsing.py
 │   ├── test_cart.py
+│   ├── test_contact.py
 │   └── test_purchase_flow.py
 ├── utils/
 │   ├── logger.py
