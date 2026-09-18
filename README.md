@@ -1,6 +1,6 @@
 # demoblaze-ci-framework
 
-[![E2E Tests](https://github.com/LSaiko/demoblaze-ci-framework/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/LSaiko/demoblaze-ci-framework/actions/workflows/test.yml)
+[![E2E Tests](https://github.com/LSaiko/demoblaze-ci-framework/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/LSaiko/demoblaze-ci-framework/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/LSaiko/demoblaze-ci-framework)](https://github.com/LSaiko/demoblaze-ci-framework/releases/latest)
 
 ## Overview
 
